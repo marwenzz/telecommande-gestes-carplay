@@ -5,6 +5,10 @@ L'idée c'est simple : changer de musique dans la voiture juste en bougeant la m
 Je penche la main à droite → musique suivante.
 Je penche la main à gauche → musique précédente.
 
+<img src="media/demo.gif" width="300" alt="Démo : je penche le capteur et ça affiche musique suivante / précédente">
+
+🎥 Vidéos : [la démo](media/demo.mp4) · [le montage](media/montage.mp4)
+
 ## Comment ça marche
 
 J'utilise un petit capteur de mouvement (MPU6050) branché sur une carte XIAO ESP32-C3.
@@ -24,6 +28,8 @@ Simulation : https://wokwi.com/projects/483841318123101185
 
 ## Le branchement
 
+<img src="media/montage.jpg" width="300" alt="Le montage branché"> <img src="media/cablage.jpg" width="300" alt="Le câblage">
+
 | Capteur MPU6050 | Carte XIAO ESP32-C3 |
 |---|---|
 | VCC | 3V3 |
@@ -34,6 +40,10 @@ Simulation : https://wokwi.com/projects/483841318123101185
 Normalement le SDA va sur D4, mais pendant la soudure j'ai mis trop d'étain et D4 s'est retrouvée collée au GND. Du coup j'ai juste mis le SDA sur D10 et changé une ligne dans le code. Sur l'ESP32-C3 on peut mettre le I2C sur presque n'importe quelle broche, c'est pratique.
 
 ## Les galères (et comment je les ai réglées)
+
+<img src="media/soudures.jpg" width="300" alt="Mes soudures"> <img src="media/carte-xiao.jpg" width="300" alt="La carte XIAO branchée">
+
+Mes soudures sont pas parfaites, mais ça marche 😄
 
 - **Pont d'étain entre plusieurs broches** → je l'ai enlevé avec la pointe du fer bien propre.
 - **Le PC voyait pas la carte du tout** → c'était le câble, il faisait que charger. Avec le câble de ma calculatrice NumWorks ça a marché direct.
