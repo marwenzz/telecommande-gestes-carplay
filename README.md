@@ -7,30 +7,50 @@ Je penche la main à gauche → musique précédente.
 
 ## Comment ça marche
 
-J'utilise un petit capteur de mouvement (MPU6050) branché sur une carte ESP32.
-Le capteur sent quand je penche la main, l'ESP32 comprend le geste, et après il enverra la commande à mon iPhone en Bluetooth. CarPlay suit ce que joue l'iPhone, donc ça change la musique direct.
+J'utilise un petit capteur de mouvement (MPU6050) branché sur une carte XIAO ESP32-C3.
+Le capteur sent quand je penche la main, la carte comprend le geste, et après elle enverra la commande à mon iPhone en Bluetooth. CarPlay suit ce que joue l'iPhone, donc ça change la musique direct.
 
 ## Où j'en suis
 
-- ✅ Le capteur marche (testé sur Wokwi)
+- ✅ Le capteur marche sur Wokwi (simulation)
 - ✅ Il reconnaît droite et gauche
 - ✅ Un geste = une seule musique (avant ça en sautait 10 d'un coup 😅)
-- ⏳ J'attends le vrai matériel, je dois souder la carte
+- ✅ J'ai soudé la carte moi-même (première soudure de ma vie)
+- ✅ Ça marche en vrai sur la carte avec le vrai capteur
 - 🔜 Connecter en Bluetooth à l'iPhone
 - 🔜 Le mettre dans un petit boîtier pour la voiture
 
 Simulation : https://wokwi.com/projects/483841318123101185
 
+## Le branchement
+
+| Capteur MPU6050 | Carte XIAO ESP32-C3 |
+|---|---|
+| VCC | 3V3 |
+| GND | GND |
+| SDA | D10 |
+| SCL | D5 |
+
+Normalement le SDA va sur D4, mais pendant la soudure j'ai mis trop d'étain et D4 s'est retrouvée collée au GND. Du coup j'ai juste mis le SDA sur D10 et changé une ligne dans le code. Sur l'ESP32-C3 on peut mettre le I2C sur presque n'importe quelle broche, c'est pratique.
+
+## Les galères (et comment je les ai réglées)
+
+- **Pont d'étain entre plusieurs broches** → je l'ai enlevé avec la pointe du fer bien propre.
+- **Le PC voyait pas la carte du tout** → c'était le câble, il faisait que charger. Avec le câble de ma calculatrice NumWorks ça a marché direct.
+- **"MPU6050 introuvable"** → j'ai fait un petit code de test pour lire les broches : D4 valait 0 au lieu de 1, donc elle était collée au GND. J'ai changé de broche.
+
 ## Le matos
 
 - Une carte XIAO ESP32-C3
 - Un capteur MPU6050
-- Des câbles
-- Un fer à souder
+- Des câbles femelle-femelle
+- Un fer à souder + de l'étain
 
 ## Le code
 
-Il est ici : [firmware/gestes/gestes.ino](firmware/gestes/gestes.ino)
+- [firmware/gestes/gestes.ino](firmware/gestes/gestes.ino) : la télécommande, sur la vraie carte
+- [firmware/test_mpu6050/test_mpu6050.ino](firmware/test_mpu6050/test_mpu6050.ino) : pour tester le capteur (affiche X, Y, Z)
+- [firmware/wokwi/gestes_wokwi.ino](firmware/wokwi/gestes_wokwi.ino) : la version pour la simulation Wokwi
 
 ## Et après
 
